@@ -14,24 +14,27 @@ d = 2 #Number of dimensions
 cluster_number = 3 #Number of clusters
 cluster_points = 50 #Number of points per cluster
 spread = 0.3 #Spread of points around cluster center
-layout_rng = np.random.default_rng(0)
-noise_rng = np.random.default_rng(1)
 
-center1 = np.array([0.0, 0.0])
-center2 = np.array([2.0, -5.0])
-center3 = np.array([2.0, 3.0])
+def make_s1(view):
+    layout_rng = np.random.default_rng(0)
+    noise_rng = np.random.default_rng(view+1)
 
-jitter_scale = 0.1 #Jitter to add to each point
-jitter_offsets= noise_rng.normal(0, jitter_scale, size=(T, cluster_number * cluster_points, d)) #Jitter offsets for each point at each checkpoint
+    center1 = np.array([0.0, 0.0])
+    center2 = np.array([2.0, -5.0])
+    center3 = np.array([2.0, 3.0])
 
-cluster1 = center1 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
-cluster2 = center2 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
-cluster3 = center3 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
+    jitter_scale = 0.1 #Jitter to add to each point
+    jitter_offsets= noise_rng.normal(0, jitter_scale, size=(T, cluster_number * cluster_points, d)) #Jitter offsets for each point at each checkpoint
 
-start = np.concatenate([cluster1, cluster2, cluster3], axis=0) #Combine the three clusters into one array of shape (150, 2)
+    cluster1 = center1 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
+    cluster2 = center2 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
+    cluster3 = center3 + layout_rng.normal(0, spread, size=(cluster_points, d))   # 50 points, spread 0.3
 
-data = start + jitter_offsets #Add jitter to each point at each checkpoint
-print(data.shape)
+    start = np.concatenate([cluster1, cluster2, cluster3], axis=0) #Combine the three clusters into one array of shape (150, 2)
+
+    data = start + jitter_offsets #Add jitter to each point at each checkpoint
+    labels = np.zeros(cluster_number * cluster_points, dtype=int) #Initialize labels array of shape (150,)
+    return(data, labels)
 
 #Scoring takes data and returns one score per point. 
 #AUROC takes those scores plus labels.

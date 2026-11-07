@@ -20,7 +20,7 @@ A cheap test of the scoring operators alone, before any real model training. The
 - 5 views: the same layout, regenerated with different random noise, standing in for 5 training runs with different seeds. Plan: one random generator with a fixed seed for the layout (cluster centers, starting positions, which points are planted) and one seeded by the view number for the noise (jitter, wanderer steps).
 - Ordinary points: clusters that stay in place, with small jitter at each checkpoint.
 - Scenario S1:
-  - Wanderers: start near a cluster and take large random steps that accumulate across checkpoints.
+  - Wanderers: start near a cluster and take large random steps that accumulate across checkpoints, returning to its starting position.
   - Outliers: sit far from every cluster, with the SAME jitter as ordinary points (they must differ only in position, not movement).
 - Scenario S2:
   - Bridges: points sitting in the gap between two clusters.
